@@ -1,5 +1,7 @@
 # CASMI 2026 | Molecular retrieval from MS/MS
 
+Molecular structure identification from tandem mass spectra using deep learning, spectral retrieval, chemical fingerprints, and leakage-aware evaluation. Research and experiments from Enveda CASMI 2026.
+
 A competition retrospective with runnable examples for [Enveda CASMI 2026](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra). How much of a retrieval score comes from finding the query itself in the reference library?
 
 **Best completed submission** scored **0.142 public / 0.144 private**. The small example below illustrates a failure mode in a separate experiment. It does not estimate the leaderboard score.
@@ -46,3 +48,13 @@ Archive scripts require additional dependencies (PyTorch and matchms), compatibl
 ## License and scope
 
 MIT for the project code. Competition data, model weights, external catalogs and third-party software remain subject to their respective terms. See [competition rules](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/rules). The expansion experiment used [COCONUT](https://coconut.naturalproducts.net/). This is an independent participant project.
+
+## FPNet training with peak augmentation
+
+[Training script](src/fpnet034_aug.py) for the experimental spectrum-to-fingerprint model. This separate experiment has no verified Kaggle score. Install PyTorch and NumPy, then run from the project root with prepared caches.
+
+    python src/fpnet034_aug.py --cache cache/merged --out results/fpnet --width 8192 --layers 2 --aug-drop 0.05 --device cuda
+
+The training cache needs keys.json and NumPy arrays train_bins, train_w, train_meta, train_y and morgan (.npy). Place development arrays and candidate metadata under cache/dev and optional MassSpecGym validation inputs under cache/msg15. See the loader classes for the exact layout. Raw competition Parquet files alone are insufficient. Training data, caches and trained weights are excluded. Legacy checkpoints containing Python Path objects may fail safe loading.
+
+增强训练脚本需要预处理后的训练和验证缓存。仓库仅提供代码，不含训练数据、缓存或模型权重。该实验尚未在 Kaggle 上验证。
