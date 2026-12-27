@@ -58,3 +58,7 @@ MIT for the project code. Competition data, model weights, external catalogs and
 The training cache needs keys.json and NumPy arrays train_bins, train_w, train_meta, train_y and morgan (.npy). Place development arrays and candidate metadata under cache/dev and optional MassSpecGym validation inputs under cache/msg15. See the loader classes for the exact layout. Raw competition Parquet files alone are insufficient. Training data, caches and trained weights are excluded. Legacy checkpoints containing Python Path objects may fail safe loading.
 
 增强训练脚本需要预处理后的训练和验证缓存。仓库仅提供代码，不含训练数据、缓存或模型权重。该实验尚未在 Kaggle 上验证。
+
+## Model downloads / 模型下载
+
+[Five FPNet CPU INT8 checkpoints, usage and checksums](models/README.md) from experiment 035. These are separate from the floating-point trainer.
